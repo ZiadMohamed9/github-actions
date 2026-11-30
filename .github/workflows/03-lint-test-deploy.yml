@@ -1,0 +1,34 @@
+name: Lint, Test & Deploy - Section 3
+
+on:
+  push:
+    paths:
+      - 'section-3-practice/**'
+      - '.github/workflows/03-lint-test-deploy.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get code
+        uses: actions/checkout@v3
+
+      - name: install nodejs
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: install dependenciees
+        run: npm ci
+
+      - name: run lint
+        run: npm run lint
+
+      - name: run test
+        run: npm run test
+      
+      - name: build
+        run: npm run build
+      
+      - name: deploy
+        run: echo "Deployed"

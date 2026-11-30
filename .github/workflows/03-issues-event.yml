@@ -1,0 +1,12 @@
+name: Trigger on Issues - Section 3
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  output:
+    runs-on: ubuntu-latest
+    steps:
+      - name: output event details
+        run: echo "${{ toJson(github.event) }}"
