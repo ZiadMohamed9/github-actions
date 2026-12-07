@@ -6,6 +6,7 @@ on:
     paths:
       - 'custom-actions/**'
       - '.github/workflows/09-deploy.yml'
+      - '.github/actions/cache-deps/**'
 defaults:
   run:
     working-directory: custom-actions
