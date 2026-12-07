@@ -6,12 +6,12 @@ on:
     paths:
       - 'custom-actions/**'
       - '.github/workflows/09-deploy.yml'
+defaults:
+  run:
+    working-directory: custom-actions
 jobs:
   lint:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: custom-actions
     steps:
       - name: Get code
         uses: actions/checkout@v7
@@ -21,9 +21,6 @@ jobs:
         run: npm run lint
   test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: custom-actions
     steps:
       - name: Get code
         uses: actions/checkout@v7
@@ -41,9 +38,6 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: custom-actions
     steps:
       - name: Get code
         uses: actions/checkout@v7
@@ -59,9 +53,6 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: custom-actions
     steps:
       - name: Get code
         uses: actions/checkout@v7

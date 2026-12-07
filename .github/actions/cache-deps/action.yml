@@ -1,5 +1,9 @@
 name: 'Get & Cache Dependencies'
 description: 'Get depeendencies and cache them for future runs'
+inputs:
+  working-directory:
+    description: 'Working directory to run the action in'
+    default: './custom-actions'
 runs:
   using: 'composite'
   steps:
