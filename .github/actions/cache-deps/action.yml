@@ -10,6 +10,11 @@ inputs:
     required: false
     default: 'true'
 
+outputs:
+  cache-hit:
+    description: 'Whether the cache was hit or not'
+    value: ${{ steps.install.outputs.cache-hit }}
+  
 runs:
   using: 'composite'
   steps:
@@ -21,7 +26,10 @@ runs:
         path: node_modules
         key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
     - name: Install dependencies
+      id: install
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching == 'false'
-      run: npm ci
+      run: |
+        npm ci
+        echo "cache-hit=${{ inputs.caching }}" >> $GITHUB_OUTPUT
       shell: bash
       working-directory: ${{ inputs.working-directory }} # Use the input working-directory for the npm ci command

@@ -19,9 +19,12 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: Load & Cache Dependencies
+        id: load-cache
         uses: ./.github/actions/cache-deps
         with:
           caching: 'false'
+      - name: Output Information
+        run: echo "Cache hit ${{ steps.load-cache.outputs.cache-hit }}"
       - name: Lint code
         run: npm run lint
 
