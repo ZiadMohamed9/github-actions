@@ -20,6 +20,8 @@ jobs:
         uses: actions/checkout@v7
       - name: Load & Cache Dependencies
         uses: ./.github/actions/cache-deps
+        with:
+          caching: 'false'
       - name: Lint code
         run: npm run lint
 
